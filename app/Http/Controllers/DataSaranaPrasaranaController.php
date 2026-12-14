@@ -7,8 +7,10 @@ use App\Models\SaranaActivityLog;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DataSaranaPrasaranaController extends Controller
 {
@@ -65,7 +67,7 @@ class DataSaranaPrasaranaController extends Controller
             'gambar.image' => 'File gambar tidak valid.',
         ]);
 
-        $validated['gambar'] = $request->file('gambar')->store('sarana', 'public');
+        $validated['gambar'] = $this->storeImage($request->file('gambar'));
         $sarana = DataSaranaPrasarana::create($validated);
         $this->logActivity('tambah', $sarana, 'Menambahkan data sarana');
 
@@ -94,8 +96,8 @@ class DataSaranaPrasaranaController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            Storage::disk('public')->delete($sarana->gambar);
-            $validated['gambar'] = $request->file('gambar')->store('sarana', 'public');
+            $this->deleteImage($sarana->gambar);
+            $validated['gambar'] = $this->storeImage($request->file('gambar'));
         } else {
             unset($validated['gambar']);
         }
@@ -110,7 +112,7 @@ class DataSaranaPrasaranaController extends Controller
     {
         $nama = $sarana->nama_sarana;
         $id = $sarana->id;
-        Storage::disk('public')->delete($sarana->gambar);
+        $this->deleteImage($sarana->gambar);
         $sarana->delete();
         SaranaActivityLog::create([
             'user_id' => Auth::id(),
@@ -121,6 +123,39 @@ class DataSaranaPrasaranaController extends Controller
         ]);
 
         return redirect()->route('admin.sarana.index')->with('success', 'Data sarana berhasil dihapus.');
+    }
+
+    private function storeImage(UploadedFile $file): string
+    {
+        $directory = public_path('images/sarana');
+
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $filename = 'sarana-'.Str::lower(Str::random(16)).'.'.$file->getClientOriginalExtension();
+        Storage::disk('public')->putFileAs('sarana', $file, $filename);
+
+        $storedPath = Storage::disk('public')->path('sarana/'.$filename);
+        copy($storedPath, $directory.'/'.$filename);
+
+        return 'sarana/'.$filename;
+    }
+
+    private function deleteImage(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        $filename = basename(str_replace('\\', '/', $path));
+        $publicImage = public_path('images/sarana/'.$filename);
+
+        if (is_file($publicImage)) {
+            unlink($publicImage);
+        }
+
+        Storage::disk('public')->delete('sarana/'.$filename);
     }
 
     public function exportPdf()

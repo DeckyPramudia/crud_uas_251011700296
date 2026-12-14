@@ -2,8 +2,10 @@
 @section('title', 'Detail Sarana')
 @section('content')
 @php
-    $imageExists = $sarana->gambar && Illuminate\Support\Facades\Storage::disk('public')->exists($sarana->gambar);
-    $imageUrl = $imageExists ? asset('storage/'.$sarana->gambar) : asset('storage/sarana/placeholder.svg');
+    $imageName = $sarana->gambar ? basename(str_replace('\\', '/', $sarana->gambar)) : 'placeholder.svg';
+    $imageUrl = file_exists(public_path('images/sarana/'.$imageName))
+        ? asset('images/sarana/'.$imageName)
+        : asset('images/sarana/placeholder.svg');
 @endphp
 <div class="container py-5">
     <div class="card shadow-sm border-0">

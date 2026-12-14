@@ -38,8 +38,10 @@
         @forelse($data as $item)
             @php $badge = match($item->kondisi) { 'Baik' => 'success', 'Rusak Ringan' => 'warning', default => 'danger' }; @endphp
             @php
-                $imageExists = $item->gambar && Illuminate\Support\Facades\Storage::disk('public')->exists($item->gambar);
-                $imageUrl = $imageExists ? asset('storage/'.$item->gambar) : asset('storage/sarana/placeholder.svg');
+                $imageName = $item->gambar ? basename(str_replace('\\', '/', $item->gambar)) : 'placeholder.svg';
+                $imageUrl = file_exists(public_path('images/sarana/'.$imageName))
+                    ? asset('images/sarana/'.$imageName)
+                    : asset('images/sarana/placeholder.svg');
             @endphp
             <div class="col-md-6 col-lg-4">
                 <a href="{{ route('public.show', $item) }}" class="text-decoration-none text-dark">

@@ -36,8 +36,10 @@
             <label class="form-label">Gambar {{ $item ? '(kosongkan jika tidak diganti)' : '' }}</label>
             @if($item)
                 @php
-                    $imageExists = $item->gambar && Illuminate\Support\Facades\Storage::disk('public')->exists($item->gambar);
-                    $imageUrl = $imageExists ? asset('storage/'.$item->gambar) : asset('storage/sarana/placeholder.svg');
+                    $imageName = $item->gambar ? basename(str_replace('\\', '/', $item->gambar)) : 'placeholder.svg';
+                    $imageUrl = file_exists(public_path('images/sarana/'.$imageName))
+                        ? asset('images/sarana/'.$imageName)
+                        : asset('images/sarana/placeholder.svg');
                 @endphp
                 <div class="mb-2">
                     <img src="{{ $imageUrl }}" class="img-fluid rounded border" style="width:220px;height:150px;object-fit:cover" alt="{{ $item->nama_sarana }}" loading="lazy">
