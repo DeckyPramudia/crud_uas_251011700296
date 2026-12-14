@@ -12,11 +12,19 @@
 <div class="card table-wrap">
     <table>
         <thead>
-            <tr><th>Nama</th><th>Kategori</th><th>Lokasi</th><th>Jumlah</th><th>Kondisi</th><th>Aksi</th></tr>
+            <tr><th>Gambar</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Lokasi</th><th>Jumlah</th><th>Kondisi</th><th>Aksi</th></tr>
         </thead>
         <tbody>
         @forelse($saranas as $sarana)
             <tr>
+                <td>
+                    @if($sarana->gambar)
+                        <img src="{{ asset('storage/'.$sarana->gambar) }}" alt="{{ $sarana->nama }}" style="width:64px;height:64px;object-fit:cover;border-radius:8px">
+                    @else
+                        -
+                    @endif
+                </td>
+                <td>{{ $sarana->id_sarana ?? '-' }}</td>
                 <td><strong>{{ $sarana->nama }}</strong></td>
                 <td>{{ $sarana->kategori }}</td>
                 <td>{{ $sarana->lokasi }}</td>
@@ -31,7 +39,7 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="6" class="empty">Belum ada data sarana.</td></tr>
+            <tr><td colspan="8" class="empty">Belum ada data sarana.</td></tr>
         @endforelse
         </tbody>
     </table>

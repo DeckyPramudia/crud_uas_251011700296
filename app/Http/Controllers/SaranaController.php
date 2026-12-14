@@ -44,6 +44,7 @@ class SaranaController extends Controller
     private function validateData(Request $request): array
     {
         return $request->validate([
+            'id_sarana' => 'nullable|string|max:50',
             'nama' => 'required|string|max:100',
             'kategori' => 'required|string|max:50',
             'lokasi' => 'required|string|max:100',

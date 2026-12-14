@@ -3,6 +3,7 @@
     <div class="errors"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
 @endif
 <div class="grid">
+    <label>Kode Aset<input name="id_sarana" value="{{ old('id_sarana', $sarana->id_sarana ?? '') }}" maxlength="50"></label>
     <label>Nama Aset<input name="nama" value="{{ old('nama', $sarana->nama ?? '') }}" required></label>
     <label>Kategori
         <select name="kategori" required>
