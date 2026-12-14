@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Sarana;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +15,39 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Sarana::query()->delete();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        Sarana::insert([
+            [
+                'nama' => 'Gedung Perpustakaan',
+                'kategori' => 'Gedung',
+                'lokasi' => 'Blok A',
+                'jumlah' => 1,
+                'kondisi' => 'Baik',
+                'keterangan' => 'Gedung perpustakaan utama kampus.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nama' => 'Laboratorium Komputer',
+                'kategori' => 'Laboratorium',
+                'lokasi' => 'Gedung B - Lantai 2',
+                'jumlah' => 30,
+                'kondisi' => 'Baik',
+                'keterangan' => 'Laboratorium untuk praktikum pemrograman dan jaringan.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nama' => 'Lapangan Olahraga',
+                'kategori' => 'Lapangan',
+                'lokasi' => 'Area Tengah Kampus',
+                'jumlah' => 2,
+                'kondisi' => 'Rusak Ringan',
+                'keterangan' => 'Lapangan multifungsi untuk kegiatan olahraga.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }
