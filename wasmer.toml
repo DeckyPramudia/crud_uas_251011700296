@@ -1,0 +1,6 @@
+name = "crud-uas-251011700296"
+version = "1.0.0"
+description = "Sistem Informasi Sarana dan Prasarana"
+
+[fs]
+"/app" = "."
