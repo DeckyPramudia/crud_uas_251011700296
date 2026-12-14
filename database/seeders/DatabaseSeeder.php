@@ -34,18 +34,18 @@ class DatabaseSeeder extends Seeder
         );
 
         $sarana = [
-            ['SR-001', 'Gedung Perpustakaan', 'Gedung', 'Baik', 'Lantai 1, Gedung A'],
-            ['SR-002', 'Laboratorium Komputer', 'Ruang', 'Baik', 'Gedung R, Ruang 201'],
-            ['SR-003', 'Lapangan Olahraga', 'Lapangan', 'Rusak Ringan', 'Area Barat Gedung'],
-            ['SR-004', 'Ruang Kelas A101', 'Ruang', 'Baik', 'Gedung A, Lantai 1'],
-            ['SR-005', 'Kendaraan Operasional', 'Kendaraan', 'Rusak Ringan', 'Parkir Utama'],
+            ['SR-001', 'Gedung Perpustakaan', 'Gedung', 'Baik', 'Lantai 7, Gedung Utama', 'sarana/gedung-perpustakaan.webp'],
+            ['SR-002', 'Laboratorium Komputer', 'Ruang', 'Baik', 'Gedung R, Ruang 201', 'sarana/laboratorium-komputer.jpg'],
+            ['SR-003', 'Lapangan Olahraga', 'Lapangan', 'Rusak Ringan', 'Area Barat Gedung', 'sarana/lapangan-olahraga.webp'],
+            ['SR-004', 'Ruang Kelas 03SIFE003', 'Ruang', 'Baik', 'Gedung B, Lantai 9', 'sarana/ruang-kelas-a101.jpg'],
+            ['SR-005', 'Kendaraan Operasional', 'Kendaraan', 'Rusak Ringan', 'Parkir Utama', 'sarana/kendaraan-operasional.webp'],
         ];
 
-        foreach ($sarana as [$idSarana, $nama, $jenis, $kondisi, $lokasi]) {
+        foreach ($sarana as [$idSarana, $nama, $jenis, $kondisi, $lokasi, $gambar]) {
             $item = DataSaranaPrasarana::firstOrCreate(
                 ['id_sarana' => $idSarana],
                 [
-                    'gambar' => 'sarana/placeholder.svg',
+                    'gambar' => $gambar,
                     'nama_sarana' => $nama,
                     'jenis' => $jenis,
                     'kondisi' => $kondisi,
@@ -54,6 +54,7 @@ class DatabaseSeeder extends Seeder
             );
 
             $item->update([
+                'gambar' => $gambar,
                 'nama_sarana' => $nama,
                 'jenis' => $jenis,
                 'kondisi' => $kondisi,

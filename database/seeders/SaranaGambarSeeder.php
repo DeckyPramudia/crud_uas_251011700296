@@ -25,9 +25,14 @@ class SaranaGambarSeeder extends Seeder
             if ($slug === 'lapangan-olahraga') {
                 $sourceNames[] = 'Lapangan';
                 $sourceNames[] = 'lapangan';
+                $sourceExtensions = ['webp', 'jpg', 'jpeg', 'png', 'WEBP', 'JPG', 'JPEG', 'PNG'];
             }
 
             if ($slug === 'ruang-kelas-a101') {
+                $sourceNames[] = 'ruang-kelas';
+            }
+
+            if ($slug === 'ruang-kelas-03sife003') {
                 $sourceNames[] = 'ruang-kelas';
             }
 
